@@ -1,0 +1,54 @@
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const checkboxMap = [
+      { optionId: "field184247679_1", textId: "field186556249" }, // Pastillas
+      { optionId: "field184247679_2", textId: "field186556250" }, // Vacío
+      { optionId: "field184247679_3", textId: "field186556251" }, // Supositorios
+      { optionId: "field184247679_4", textId: "field186556252" }, // Inyección
+      { optionId: "field184247679_5", textId: "field186556253" }  // Onda de choque
+    ];
+
+    const noneOptionId = "field184247679_6";
+
+    function updateAllFields() {
+      checkboxMap.forEach(({ optionId, textId }) => {
+        const option = document.getElementById(optionId);
+        const label = option?.closest("label.fsOptionLabel");
+        const shortAnswer = document.getElementById(textId);
+        const isSelected = label?.classList.contains("fsSelected");
+
+        if (shortAnswer) {
+          shortAnswer.value = isSelected ? "Have Used" : "";
+        }
+      });
+    }
+
+    function clearAllFields() {
+      checkboxMap.forEach(({ textId }) => {
+        const input = document.getElementById(textId);
+        if (input) input.value = "";
+      });
+    }
+
+    const fieldContainer = document.querySelector('[data-fs-field-id="184247679"]');
+    if (!fieldContainer) return;
+
+    const observer = new MutationObserver(() => {
+      const noneLabel = document.getElementById(noneOptionId)?.closest("label.fsOptionLabel");
+      const noneSelected = noneLabel?.classList.contains("fsSelected");
+
+      if (noneSelected) {
+        clearAllFields();
+      } else {
+        updateAllFields();
+      }
+    });
+
+    observer.observe(fieldContainer, {
+      attributes: true,
+      childList: true,
+      subtree: true,
+      attributeFilter: ["class"]
+    });
+  });
+</script>
